@@ -80,7 +80,7 @@ const musicians: FolderItem[] = [
     title: "get featured today",
     image: '/assets/featured/liquidchrome.png',
     alt: "Get featured",
-    spotifyUrl: "https://open.spotify.com/playlist/0EqOvlPjXnWCXULExlmp6x?si=NQquSa1HQaakQuXWoJqr5Q"
+    spotifyUrl: "://open.spotify.com/playlist/0EqOvlPjXnWCXULExlmp6x?si=NQquSa1HQaakQuXWoJqr5Q"
   },
   {
     title: "tgl",

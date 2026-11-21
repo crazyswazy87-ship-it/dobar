@@ -59,6 +59,15 @@ export const TRENDING: YouTubeReel[] = [
   { id: 't48', video: 'https://youtu.be/tJVwIlg053o', caption: 'Trending #48' },
   { id: 't49', video: 'https://youtu.be/Km28-wVODrQ', caption: 'Trending #49' },
   { id: 't50', video: 'https://youtu.be/EPzKAY6vPe0', caption: 'Trending #50' },
-
+  { id: 't51', video: 'https://youtu.be/TDFC4GaRW_k', caption: 'Trending #51' },
+  { id: 't52', video: 'https://youtu.be/Y9cywUDHk7g', caption: 'Trending #52' },
+  { id: 't53', video: 'https://youtu.be/XVafq-Im0wY', caption: 'Trending #53' },
+  { id: 't54', video: 'https://youtu.be/vDKICyNXJ0I', caption: 'Trending #54' },
+  { id: 't55', video: 'https://youtu.be/oT1PIvHEDVo', caption: 'Trending #55' },
+  { id: 't56', video: 'https://youtu.be/7StLnPciHTU', caption: 'Trending #56' },
+  { id: 't57', video: 'https://youtu.be/bS6783g-MqE', caption: 'Trending #57' },
+  { id: 't58', video: 'https://youtu.be/qi6EtFhRWlU', caption: 'Trending #58' },
+  { id: 't59', video: 'https://youtu.be/HMPQm2Vnl9o', caption: 'Trending #59' },
+  { id: 't60', video: 'https://youtu.be/tHXij4SZH3o', caption: 'Trending #60' },
 ];
 
