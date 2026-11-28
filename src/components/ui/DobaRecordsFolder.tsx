@@ -82,10 +82,16 @@ const musicians: FolderItem[] = [
     alt: "Get featured",
     spotifyUrl: "://open.spotify.com/playlist/0EqOvlPjXnWCXULExlmp6x?si=NQquSa1HQaakQuXWoJqr5Q"
   },
+    {
+    title: "Rejo",
+    image: '/assets/images/regis.jpg',
+    alt: "Rejo",
+    spotifyUrl: "https://open.spotify.com/artist/3dBwPm4r3nCqICaZYfiMY6?si=xK-IpPJ6QYe_uEWB675A3A"
+  },
   {
     title: "tgl",
      image: '/assets/featured/tgl.png',
-    alt: "Get featured",
+    alt: "Tgl",
     spotifyUrl: "https://open.spotify.com/artist/4an9kHDmaS2lOMyoYMesbL?si=nncJWWM6R6GcCOOoeZphRw"
   },
 ];

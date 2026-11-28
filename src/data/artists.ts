@@ -147,4 +147,10 @@ export const ARTISTS: Artist[] = [
     youtubeUrl: 'https://youtube.com/@teamgoodlifeny031?si=QgLRn7EDnFdprmoX',
     appleMusicUrl: null,
   }),
+
+  a('rejo', 'Rejo', '/assets/images/regis.jpg', null, true, {
+    spotifyUrl: 'https://open.spotify.com/artist/3dBwPm4r3nCqICaZYfiMY6?si=vPFhsVdUQSqwRO_Y9TEqJA',
+    youtubeUrl: 'https://youtube.com/@rejomusic?si=p4an77cie598XtB3',
+    appleMusicUrl: 'https://music.apple.com/us/artist/rejo/1842465739',
+  }),
 ];

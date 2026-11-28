@@ -195,14 +195,34 @@ export const SPHERE_IMAGES = [
     title: "SOFIYA NZAU",
     description: "Discover their latest music.",
   },
-   {
+  {
     id: "sphere-17",
     src: "/assets/images/maandy.jpg",
     alt: "Featured Kenyan artist",
     title: "MAANDY",
     description: "Discover their latest music.",
   },
-  
+  {
+    id: "sphere-18",
+    src: "/assets/featured/tgl.png",
+    alt: "Featured Kenyan artist",
+    title: "TGL",
+    description: "Discover their latest music.",
+  },
+  {
+    id: "sphere-19",
+    src: "/assets/featured/mykeylb.png",
+    alt: "Featured Kenyan artist",
+    title: "Mykey LB",
+    description: "Discover their latest music.",
+  },
+   {
+    id: "sphere-20",
+    src: "/assets/images/regis.jpg",
+    alt: "Featured Kenyan artist",
+    title: "Rejo",
+    description: "Discover their latest music.",
+  },
 ];
 
 export function shuffled<T>(list: T[]): T[] {

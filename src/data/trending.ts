@@ -69,5 +69,6 @@ export const TRENDING: YouTubeReel[] = [
   { id: 't58', video: 'https://youtu.be/qi6EtFhRWlU', caption: 'Trending #58' },
   { id: 't59', video: 'https://youtu.be/HMPQm2Vnl9o', caption: 'Trending #59' },
   { id: 't60', video: 'https://youtu.be/tHXij4SZH3o', caption: 'Trending #60' },
+  { id: 't61', video: 'https://youtu.be/x_Tm1vcSurU?si=ExDVnYEtxHcp2W-A', caption: 'Trending #61' },
 ];
 
