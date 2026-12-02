@@ -94,6 +94,12 @@ const musicians: FolderItem[] = [
     alt: "Tgl",
     spotifyUrl: "https://open.spotify.com/artist/4an9kHDmaS2lOMyoYMesbL?si=nncJWWM6R6GcCOOoeZphRw"
   },
+  {
+    title: "shanki",
+     image: '/assets/featured/shanki.png',
+    alt: "Shanki Austine",
+    spotifyUrl: "https://open.spotify.com/artist/6itwRcitEN1S39bvzrWsNM?si=dY0C2Bn5T5CautNcLIlSNA"
+  },
 ];
 
 const formatNumber = (value: number) =>

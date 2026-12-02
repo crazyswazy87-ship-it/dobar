@@ -153,4 +153,10 @@ export const ARTISTS: Artist[] = [
     youtubeUrl: 'https://youtube.com/@rejomusic?si=p4an77cie598XtB3',
     appleMusicUrl: 'https://music.apple.com/us/artist/rejo/1842465739',
   }),
+
+  a('shanki austine', 'Shanki Austine', '/assets/featured/shanki.png', null, true, {
+    spotifyUrl: 'https://open.spotify.com/artist/6itwRcitEN1S39bvzrWsNM?si=dY0C2Bn5T5CautNcLIlSNA',
+    youtubeUrl: 'https://youtube.com/@shankiaustine?si=M2ut1FUMcEh9YJH6',
+    appleMusicUrl: 'https://music.apple.com/us/artist/shanki-austine/1610922202',
+  }),
 ];
