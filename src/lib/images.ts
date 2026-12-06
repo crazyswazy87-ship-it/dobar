@@ -230,6 +230,13 @@ export const SPHERE_IMAGES = [
     title: "Shanki Austine",
     description: "Discover their latest music.",
   },
+    {
+    id: "sphere-19",
+    src: "/assets/featured/lilberryset.png",
+    alt: "Featured Kenyan artist",
+    title: "Lil Berryset",
+    description: "Discover their latest music.",
+  },
 ];
 
 export function shuffled<T>(list: T[]): T[] {

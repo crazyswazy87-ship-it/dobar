@@ -159,4 +159,10 @@ export const ARTISTS: Artist[] = [
     youtubeUrl: 'https://youtube.com/@shankiaustine?si=M2ut1FUMcEh9YJH6',
     appleMusicUrl: 'https://music.apple.com/us/artist/shanki-austine/1610922202',
   }),
+
+  a('lil berry', 'Lil Berryset', '/assets/featured/lilberryset.png', null, true, {
+    spotifyUrl: 'https://open.spotify.com/artist/5Gbbg9sGp0Z2g88HBFNXPL?si=JzWefcYqSFOuMHS9r6zxXg',
+    youtubeUrl: 'https://youtube.com/@lilberryset?si=MntzaO-8unuJ0NjY',
+    appleMusicUrl: 'https://music.apple.com/us/artist/lil-berryset/1789897040',
+  }),
 ];

@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useCatalog } from '../../hooks/useCatalog';
 import Folder from '../layout/Folder';
 import { Link } from 'react-router-dom';
@@ -99,6 +99,12 @@ const musicians: FolderItem[] = [
      image: '/assets/featured/shanki.png',
     alt: "Shanki Austine",
     spotifyUrl: "https://open.spotify.com/artist/6itwRcitEN1S39bvzrWsNM?si=dY0C2Bn5T5CautNcLIlSNA"
+  },
+  {
+    title: "lil berryset",
+     image: '/assets/featured/lilberryset.png',
+    alt: "Lil Berryset",
+    spotifyUrl: 'https://open.spotify.com/artist/5Gbbg9sGp0Z2g88HBFNXPL?si=JzWefcYqSFOuMHS9r6zxXg',
   },
 ];
 
