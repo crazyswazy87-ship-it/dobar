@@ -165,4 +165,15 @@ export const ARTISTS: Artist[] = [
     youtubeUrl: 'https://youtube.com/@lilberryset?si=MntzaO-8unuJ0NjY',
     appleMusicUrl: 'https://music.apple.com/us/artist/lil-berryset/1789897040',
   }),
+
+  a('dezian', 'Dezian', '/assets/featured/dezian.png', null, true, {
+    spotifyUrl: 'https://open.spotify.com/artist/6KZLhiDHLqE2NMAitthV5H?si=s0BiDNnxSR2W1GRyyFpuew',
+    youtubeUrl: 'https://youtube.com/@dezian_byn?si=Zjc-NNAS89ebb_Ge',
+    appleMusicUrl:'https://music.apple.com/us/artist/dezian/1501569704',
+  }),
+  a('wadagoro', 'Wadogoro', '/assets/featured/wadagoro.png', null, true, {
+    spotifyUrl: 'https://open.spotify.com/artist/7CrHgwcFz1kq4Ml35u489k?si=sDMUl6n_RamJQbbOIWwaIg',
+    youtubeUrl: 'https://youtube.com/@wodagoromusic?si=tfOzopnc9iAKHiT_',
+    appleMusicUrl: null,
+  }),
 ];

@@ -70,18 +70,7 @@ function useCountUp(
 }
 
 const musicians: FolderItem[] = [
-  {
-    title: "Mykey Lb",
-    image: '/assets/featured/mykeylb.png',
-    alt: "Mykey Lb",
-    spotifyUrl: "https://open.spotify.com/artist/7f9Zy1eWs21mrCBCtwjRzN?si=MtB_9N_mQ3Wjak1kDT7P7A"
-  },
-  {
-    title: "get featured today",
-    image: '/assets/featured/liquidchrome.png',
-    alt: "Get featured",
-    spotifyUrl: "://open.spotify.com/playlist/0EqOvlPjXnWCXULExlmp6x?si=NQquSa1HQaakQuXWoJqr5Q"
-  },
+ 
     {
     title: "Rejo",
     image: '/assets/images/regis.jpg',
@@ -101,10 +90,34 @@ const musicians: FolderItem[] = [
     spotifyUrl: "https://open.spotify.com/artist/6itwRcitEN1S39bvzrWsNM?si=dY0C2Bn5T5CautNcLIlSNA"
   },
   {
+    title: "get featured today",
+    image: '/assets/featured/liquidchrome.png',
+    alt: "Get featured",
+    spotifyUrl: "://open.spotify.com/playlist/0EqOvlPjXnWCXULExlmp6x?si=NQquSa1HQaakQuXWoJqr5Q"
+  },
+  {
     title: "lil berryset",
      image: '/assets/featured/lilberryset.png',
     alt: "Lil Berryset",
     spotifyUrl: 'https://open.spotify.com/artist/5Gbbg9sGp0Z2g88HBFNXPL?si=JzWefcYqSFOuMHS9r6zxXg',
+  },
+  {
+    title: "dezian",
+     image: '/assets/featured/dezian.png',
+    alt: "Dezian",
+    spotifyUrl: 'https://open.spotify.com/artist/6KZLhiDHLqE2NMAitthV5H?si=s0BiDNnxSR2W1GRyyFpuew',
+  },
+    {
+    title: "Mykey Lb",
+    image: '/assets/featured/mykeylb.png',
+    alt: "Mykey Lb",
+    spotifyUrl: "https://open.spotify.com/artist/7f9Zy1eWs21mrCBCtwjRzN?si=MtB_9N_mQ3Wjak1kDT7P7A"
+  },
+  {
+    title: "wadagoro",
+     image: '/assets/featured/wadagoro.png',
+    alt: "wadagoro",
+    spotifyUrl: 'https://open.spotify.com/artist/7CrHgwcFz1kq4Ml35u489k?si=hWtImL_eSO-20fthGwszIg',
   },
 ];
 

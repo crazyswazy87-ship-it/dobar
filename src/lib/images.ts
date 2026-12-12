@@ -210,6 +210,20 @@ export const SPHERE_IMAGES = [
     description: "Discover their latest music.",
   },
   {
+    id: "sphere-18",
+    src: "/assets/featured/dezian.png",
+    alt: "Featured Kenyan artist",
+    title: "Dezian",
+    description: "Discover their latest music.",
+  },
+  {
+    id: "sphere-18",
+    src: "/assets/featured/wadagoro.png",
+    alt: "Featured Kenyan artist",
+    title: "Wadagoro",
+    description: "Discover their latest music.",
+  },
+  {
     id: "sphere-19",
     src: "/assets/featured/mykeylb.png",
     alt: "Featured Kenyan artist",
