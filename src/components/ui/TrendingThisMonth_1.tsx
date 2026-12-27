@@ -42,7 +42,8 @@ export default function TrendingThisMonth(): ReactElement {
           Top 65 tracks across Kenya’s streaming scene.
         </p>
 
-        <div className="doba-trending-search-wrap">\n          <p className="doba-search-kicker">FIND YOUR NEXT REPLAY</p>
+        <div className="doba-trending-search-wrap">
+          <p className="doba-search-kicker">FIND YOUR NEXT REPLAY</p>
           <label htmlFor="doba-trending-search" className="sr-only">Search trending tracks and artists</label>
           <div className="doba-search-shell">
             <svg viewBox="0 0 24 24" aria-hidden="true" className="doba-search-icon" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
