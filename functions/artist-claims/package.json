@@ -1,0 +1,8 @@
+{
+  "name": "doba-artist-claims",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "node-appwrite": "^21.0.0"
+  }
+}
