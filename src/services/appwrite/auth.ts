@@ -88,6 +88,7 @@ export interface RecentUserProfile {
   id: string;
   userId: string;
   displayName: string;
+  email: string;
   role: 'fan' | 'artist';
   status: 'new' | 'reviewed' | 'active' | 'suspended';
   joinedAt: string;
