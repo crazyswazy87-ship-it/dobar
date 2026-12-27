@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BadgeCheck, Search, ShieldCheck } from 'lucide-react';
 import { GlassButton } from '../components/glass/GlassButton';
-import { GlassField } from '../components/glass/GlassField';
 import { GlassPanel } from '../components/glass/GlassPanel';
 import { api } from '../services';
 import { searchClaimableArtists, submitArtistClaim, type ClaimableArtist } from '../services/appwrite/artistClaims';
