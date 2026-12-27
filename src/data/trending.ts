@@ -15,7 +15,7 @@ export const TRENDING: YouTubeReel[] = [
   { id: 't5', video: 'https://youtu.be/Az9gczHQHH8', caption: 'Trending #5' },
   { id: 't6', video: 'https://youtu.be/213k_dMs32s?si=FuCBmFFbspKGYUqB', caption: 'Trending #6' },
   { id: 't7', video: 'https://youtu.be/DZmbFlDs-fY?si=aLEvM3xwxB4tllnP', caption: 'Trending #7' },
-  { id: 't8', video: 'https://youtu.be/rgbi7jrQXjk?si=8jtBGA9EFM322sMb', title: "Wikendi", artist: "Maandy", caption: 'Trending #8' },
+  { id: 't8', video: 'https://youtu.be/rgbi7jrQXjk?si=8jtBGA9EFM322sMb', artist: "Maandy", caption: 'Trending #8' },
   { id: 't9', video: 'https://youtu.be/2X3v0iiH6iw', caption: 'Trending #9' },
   { id: 't10', video: 'https://youtu.be/aAVt-8VFZSk?si=xbQuuV0bd5_N3P87', title: "Ni Yetu", artist: "Wakadinali", caption: 'Trending #10' },
   { id: 't11', video: 'https://youtu.be/Zhu81mS_9PY?si=fOeCJY_DqAEKpCh8', caption: 'Trending #11' },
