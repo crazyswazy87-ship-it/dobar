@@ -42,9 +42,9 @@ export default function StudioPage() {
       <div><p className="eyebrow">DOBA ARTIST STUDIO</p><h1 className="display mt-2 text-4xl sm:text-6xl">Welcome{state.name ? `, ${state.name}` : ''}.</h1></div>
       <GlassButton onClick={signOut} disabled={busy}>{busy ? 'Signing out…' : 'Sign out'}</GlassButton>
     </div>
-    <GlassPanel title="Connect your artist profile" eyebrow="NEXT STEP">
-      <p className="muted max-w-2xl leading-7">Your account is active. To manage an existing DOBA artist page, request profile access so DOBA can verify that you represent the artist. We never grant ownership from an email match alone.</p>
-      <div className="mt-6"><GlassButton kind="primary" to="/studio/claim">Find and claim your artist profile</GlassButton></div>
+    <GlassPanel title="Your account is ready" eyebrow="NEXT STEP">
+      <p className="muted max-w-2xl leading-7">{state.role === 'artist' ? 'Your artist account is registered. DOBA reviews recently joined artists before enabling artist profile tools and subscriptions. You do not need to claim an existing page to register.' : 'Your fan account is ready. Discover playlists, follow artists and explore the DOBA music community.'}</p>
+      <div className="mt-6"><GlassButton kind="primary" to={state.role === "artist" ? "/artists" : "/playlists"}>{state.role === "artist" ? "Explore DOBA artists" : "Explore playlists"}</GlassButton></div>
     </GlassPanel>
   </main>;
 }
