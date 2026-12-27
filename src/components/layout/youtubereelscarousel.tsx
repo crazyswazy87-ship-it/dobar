@@ -966,8 +966,14 @@ export function YouTubeReelsCarousel({
                   />
                 )}
 
-                {reel.caption && (
-                  <p className="yrc-caption">{reel.caption}</p>
+                {(reel.title || reel.artist || reel.caption) && (
+                  <div className="yrc-track-meta" aria-label={[reel.title, reel.artist].filter(Boolean).join(" by ") || reel.caption}>
+                    {reel.title && <p className="yrc-track-title">{reel.title}</p>}
+                    {reel.artist && <p className="yrc-track-artist">{reel.artist}</p>}
+                    {!reel.title && !reel.artist && reel.caption && (
+                      <p className="yrc-caption">{reel.caption}</p>
+                    )}
+                  </div>
                 )}
 
                 {!hidden && (
