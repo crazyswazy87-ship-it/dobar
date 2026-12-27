@@ -1,6 +1,6 @@
 import { Account, ID } from 'appwrite';
 import { getAppwriteClient } from './client';
-import { APPWRITE_ENV, isAppwriteConfigured } from './schema';
+import { isAppwriteConfigured } from './schema';
 import type { AuthState } from '../contracts';
 
 function account(): Account {
