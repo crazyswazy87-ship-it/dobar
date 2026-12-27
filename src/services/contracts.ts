@@ -36,7 +36,7 @@ export interface SubmissionsApi {
 export type AuthState =
   | { mode: 'unconfigured' }
   | { mode: 'signed-out' }
-  | { mode: 'signed-in'; email: string; userId?: string; name?: string; isAdmin: boolean };
+  | { mode: 'signed-in'; email: string; userId?: string; name?: string; role?: 'fan' | 'artist'; isAdmin: boolean };
 
 export interface AuthApi {
   getState(): Promise<AuthState>;
