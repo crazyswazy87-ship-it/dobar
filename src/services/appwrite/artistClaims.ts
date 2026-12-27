@@ -1,6 +1,5 @@
 import { Account, Functions } from 'appwrite';
 import { getAppwriteClient } from './client';
-import { APPWRITE_ENV } from './schema';
 
 export interface ClaimableArtist {
   id: string;
@@ -15,7 +14,6 @@ async function execute<T>(body: Record<string, string>): Promise<T> {
   if (!functionId) throw new Error('Artist profile claims are not enabled on this deployment yet.');
   const client = getAppwriteClient();
   const account = new Account(client);
-  const session = await account.get();
   const jwt = await account.createJWT();
   const functions = new Functions(client);
   const execution = await functions.createExecution({
