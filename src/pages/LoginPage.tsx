@@ -106,7 +106,7 @@ export default function LoginPage() {
               {busy ? 'Please wait…' : mode === 'signin' ? 'Continue to DOBA' : 'Create account'}
             </GlassButton>
           </form>
-          {googleEnabled && (
+          {googleEnabled && mode === 'signin' && (
             <>
               <div className="my-5 flex items-center gap-3"><span className="h-px flex-1 bg-[var(--glass-border)]" /><span className="muted text-xs">OR</span><span className="h-px flex-1 bg-[var(--glass-border)]" /></div>
               <GlassButton type="button" onClick={googleSignIn} className="w-full justify-center">Continue with Google</GlassButton>
