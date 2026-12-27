@@ -17,7 +17,7 @@ export default async ({ req, res, error }) => {
       const prior = await db.listDocuments(databaseId,'user_profiles',[Query.equal('userId',user.$id),Query.limit(1)]);
       if (prior.total) return res.json({ok:true,profileId:prior.documents[0].$id});
       const doc = await db.createDocument(databaseId,'user_profiles',ID.unique(),{
-        userId:user.$id,displayName:String(body.displayName || user.name).slice(0,120),
+        userId:user.$id,displayName:String(body.displayName || user.name).slice(0,120),email:user.email,
         role:body.role,status:'new',joinedAt:new Date().toISOString()
       },[Permission.read(Role.team(process.env.APPWRITE_ADMINS_TEAM_ID)),Permission.update(Role.team(process.env.APPWRITE_ADMINS_TEAM_ID)),Permission.delete(Role.team(process.env.APPWRITE_ADMINS_TEAM_ID))]);
       return res.json({ok:true,profileId:doc.$id});
@@ -26,7 +26,7 @@ export default async ({ req, res, error }) => {
       const teams = await new Teams(userClient).list();
       if (!teams.teams.some(team => team.$id === process.env.APPWRITE_ADMINS_TEAM_ID)) return res.json({ok:false,error:'Not authorized.'},403);
       const page = await db.listDocuments(databaseId,'user_profiles',[Query.orderDesc('joinedAt'),Query.limit(100)]);
-      return res.json({ok:true,users:page.documents.map(d=>({id:d.$id,userId:d.userId,displayName:d.displayName,role:d.role,status:d.status,joinedAt:d.joinedAt}))});
+      return res.json({ok:true,users:page.documents.map(d=>({id:d.$id,userId:d.userId,displayName:d.displayName,email:d.email,role:d.role,status:d.status,joinedAt:d.joinedAt}))});
     }
     if (body.action === 'review') {
       const teams = await new Teams(userClient).list();
