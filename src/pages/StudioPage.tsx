@@ -32,7 +32,7 @@ export default function StudioPage() {
   if (!state) return <main className="wrap py-20"><p className="muted">Checking your session…</p></main>;
   if (state.mode !== 'signed-in') {
     return <main className="wrap py-16"><GlassPanel title="Your studio starts here" eyebrow="DOBA ARTIST STUDIO">
-      <p className="muted mb-5">Sign in to continue. Artist profile access is a separate verified step.</p>
+      <p className="muted mb-5">Sign in to continue. You can create a Fan or Artist account in a few steps.</p>
       <GlassButton kind="primary" to="/login">Sign in</GlassButton>
     </GlassPanel></main>;
   }
