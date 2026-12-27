@@ -16,7 +16,7 @@ export async function getAuthState(): Promise<AuthState> {
 
   try {
     const user = await account().get();
-    return { mode: 'signed-in', email: user.email, userId: user.$id, name: user.name, isAdmin: false };
+    return { mode: 'signed-in', email: user.email, userId: user.$id, name: user.name, role: user.prefs?.dobaRole === 'artist' ? 'artist' : 'fan', isAdmin: false };
   } catch {
     return { mode: 'signed-out' };
   }
