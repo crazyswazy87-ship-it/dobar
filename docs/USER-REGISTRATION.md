@@ -1,47 +1,42 @@
-# DOBA account registration and admin review
+# Fan and artist self-registration
 
-## Sign-up
+Users choose **Fan** or **Artist** when creating an email/password account. Both can register immediately; artist registration does not require an existing catalogue profile claim.
 
-Users choose **Fan** or **Artist** at account creation. The Appwrite Account preferences store the selected role; an authenticated Appwrite Function creates the matching private `user_profiles` document. Signing in never overwrites a user's selected role or creates a second registration.
+The Appwrite Account preferences store the selected role. An authenticated Appwrite Function creates a private `user_profiles` document containing userId, displayName, email, role, status and joinedAt. Signing in never overwrites the role or creates a duplicate registration.
 
-Artist self-registration is open. It does not require a legacy profile claim, does not automatically create or edit a public artist catalogue record, and does not activate a subscription or verified badge.
+## Admin review
+
+The Admin Overview displays the latest 100 registrations newest-first, including name, email, account type, join date and review status. Admins can mark new registrations as reviewed. This is a lightweight review marker only; it does not automatically verify a public artist profile or activate a subscription.
 
 ## Appwrite Function deployment
 
-Deploy `functions/user-profiles` with entrypoint `src/main.js`, Node.js runtime supported by your Appwrite project, and install command `npm install`.
+Deploy `functions/user-profiles` with entrypoint `src/main.js`, a Node.js runtime supported by your Appwrite project, and install command `npm install`.
 
-Function variables:
+Function environment:
 - `APPWRITE_ENDPOINT`
 - `APPWRITE_PROJECT_ID`
-- `APPWRITE_API_KEY` (server-only; never use a VITE_ prefix)
+- `APPWRITE_API_KEY` (server-only)
 - `APPWRITE_DATABASE_ID`
 - `APPWRITE_ADMINS_TEAM_ID`
 
-Frontend variables:
+Frontend environment:
 - `VITE_APPWRITE_USER_PROFILE_FUNCTION_ID`
 - `VITE_APPWRITE_ADMINS_TEAM_ID` (team ID only, not a secret)
 
-Allow authenticated users to execute the function. The function verifies the caller JWT for every request. The `recent` and `review` actions independently verify membership in the configured admin team before returning or changing private records.
+Allow authenticated function execution. The function validates the caller JWT. Its recent-list and review actions independently verify membership in the configured admin team.
 
-## Collection
+## Collection setup
 
-Create `user_profiles` with document security enabled and these attributes:
+Create `user_profiles` with document security enabled:
 - `userId`: string(64), required, unique index
 - `displayName`: string(120), required
+- `email`: email(254), required
 - `role`: enum `fan|artist`, required
 - `status`: enum `new|reviewed|active|suspended`, required
 - `joinedAt`: datetime, required
 
-Create indexes: unique `userId`; key `joinedAt`; compound key `role,status`. The function creates each document with read/update/delete permissions granted only to the configured admins team. The server API key needs only the database scopes required to read artists/team data and create/read/update user profile documents.
+Indexes: unique `userId`; key `joinedAt`; compound key `role,status`. The Function creates each document with read/update/delete permissions limited to the configured admins team. The server API key requires only the database scopes needed to read and write this collection.
 
-## Admin review
+## Authentication
 
-The Admin Overview displays the latest 100 registrations newest-first and allows admins to mark a registration reviewed. This is an operational review state, not an artist verification or subscription state. Admin authorization is determined by live Appwrite team membership, never by a browser preference.
-
-## Google OAuth
-
-The current Google button is sign-in only. If Google sign-up is enabled later, the OAuth callback must run a first-login onboarding step that asks the user to choose Fan or Artist and creates the private profile. Do not silently default Google users to Artist.
-
-## Remaining external setup
-
-The repository cannot create Appwrite project resources or deploy a function without project access. Configure the function, collection, team, web platform and environment variables in the Appwrite Console before production use.
+Admin status is derived from live Appwrite team membership, not a browser preference or user-selected role. Google OAuth is currently sign-in only; first-time Google users need role-selection onboarding before they can be included in the registration queue.
