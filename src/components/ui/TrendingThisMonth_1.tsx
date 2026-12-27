@@ -39,7 +39,7 @@ export default function TrendingThisMonth(): ReactElement {
         <h2 className="yrc-heading">Trending This Month</h2>
 
         <p className="yrc-trending-description">
-          Top 65 tracks across Kenya’s streaming scene.
+          Top {TRENDING.length} tracks across Kenya’s streaming scene.
         </p>
 
         <div className="mx-auto mt-7 w-[min(92%,560px)] text-left">
@@ -53,7 +53,7 @@ export default function TrendingThisMonth(): ReactElement {
             {results.length ? results.map(({ track, index }) => <button key={track.id} type="button" role="option" aria-selected={selectedIndex === index} onClick={() => { setSelectedIndex(index); setSearch(track.title || track.artist || track.caption || ""); }} className="flex w-full items-center justify-between gap-4 border-b border-white/[0.06] px-5 py-3 text-left transition last:border-0 hover:bg-emerald-400/10">
               <span className="min-w-0"><span className="block truncate text-sm font-semibold text-white">{track.title || track.caption}</span><span className="block truncate text-xs text-white/55">{track.artist || "Artist details coming soon"}</span></span>
               <span className="shrink-0 text-[11px] font-semibold text-emerald-400">PLAY #{index + 1}</span>
-            </button>) : <p className="px-5 py-4 text-sm text-white/55">No matching tracks in this month’s Top 65.</p>}
+            </button>) : <p className="px-5 py-4 text-sm text-white/55">No matching tracks in this month’s Top {TRENDING.length}.</p>}
           </div>}
         </div>
       </header>
