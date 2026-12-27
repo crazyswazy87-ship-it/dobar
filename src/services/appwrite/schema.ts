@@ -190,22 +190,6 @@ export const COLLECTIONS = {
       { key: 'status_expiry', type: 'key', attributes: ['status', 'endsAt'] },
     ],
   },
-  artist_claims: {
-    id: 'artist_claims',
-    name: 'Artist profile claims',
-    readAccess: 'admins',
-    writeAccess: 'admins',
-    attributes: [
-      s('artistId', 64, true),
-      s('userId', 64, true),
-      { key: 'status', type: 'enum', required: true, elements: ['pending', 'approved', 'rejected'] },
-      s('evidenceNote', 1000),
-    ],
-    indexes: [
-      { key: 'artist_user', type: 'key', attributes: ['artistId', 'userId'] },
-      { key: 'user', type: 'key', attributes: ['userId'] },
-    ],
-  },
   submissions: {
     id: 'submissions',
     name: 'Submissions',
