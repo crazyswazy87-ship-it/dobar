@@ -35,3 +35,18 @@ The TypeScript collection definitions in `src/services/appwrite/schema.ts` are a
 - Public artist page: `/artist/:slug`
 - Settings: `/settings`
 - Frosted-glass preferences are stored locally on the artist's device; they do not affect other users.
+
+
+## Playlist operations fields
+
+Extend the `track_subscriptions` collection with:
+- paymentStatus (enum: unpaid, paid, failed; default unpaid)
+- mpesaReceipt (string 80)
+- paidAt (datetime)
+- placementAddedAt (datetime)
+- playlistUrl (URL 500)
+- adminNotes (string 1000)
+
+Enable document-level security. Artist-created requests must grant read permission to the owning user and the admins team, and update permission to admins only. The admin dashboard lists requests and supports manual payment reconciliation: an administrator must verify the receipt in the M-Pesa/Daraja transaction records before activating a 30-day placement. This is not automated STK Push or callback verification. Do not expose admin update methods to artist routes.
+
+Add indexes for status + createdAt if request volume requires efficient queue filtering.
