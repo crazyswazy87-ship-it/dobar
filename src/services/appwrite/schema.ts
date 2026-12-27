@@ -152,6 +152,24 @@ export const COLLECTIONS = {
     ],
     indexes: [],
   },
+  user_profiles: {
+    id: 'user_profiles',
+    name: 'User profiles',
+    readAccess: 'admins',
+    writeAccess: 'admins',
+    attributes: [
+      s('userId', 64, true),
+      s('displayName', 120, true),
+      { key: 'role', type: 'enum', required: true, elements: ['fan', 'artist'] },
+      { key: 'status', type: 'enum', required: true, elements: ['new', 'reviewed', 'active', 'suspended'], default: 'new' },
+      { key: 'joinedAt', type: 'datetime', required: true },
+    ],
+    indexes: [
+      { key: 'user_unique', type: 'unique', attributes: ['userId'] },
+      { key: 'recent_users', type: 'key', attributes: ['joinedAt'] },
+      { key: 'role_status', type: 'key', attributes: ['role', 'status'] },
+    ],
+  },
   artist_subscriptions: {
     id: 'artist_subscriptions',
     name: 'Artist subscriptions',
