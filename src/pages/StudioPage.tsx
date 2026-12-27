@@ -44,7 +44,7 @@ export default function StudioPage() {
     </div>
     <GlassPanel title="Connect your artist profile" eyebrow="NEXT STEP">
       <p className="muted max-w-2xl leading-7">Your account is active. To manage an existing DOBA artist page, request profile access so DOBA can verify that you represent the artist. We never grant ownership from an email match alone.</p>
-      <div className="mt-6"><GlassButton kind="primary" disabled>Artist verification coming next</GlassButton></div>
+      <div className="mt-6"><GlassButton kind="primary" to="/studio/claim">Find and claim your artist profile</GlassButton></div>
     </GlassPanel>
   </main>;
 }
