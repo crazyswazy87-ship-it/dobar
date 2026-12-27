@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { GlassButton } from '../components/glass/GlassButton';
 import { GlassPanel } from '../components/glass/GlassPanel';
 import { api, type AuthState } from '../services';
