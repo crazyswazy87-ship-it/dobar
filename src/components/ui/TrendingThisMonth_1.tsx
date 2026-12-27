@@ -1,5 +1,5 @@
 
-import type { ReactElement } from "react";
+import { useMemo, useState, type ReactElement } from "react";
 import { TRENDING } from "../../data/trending";
 import YouTubeReelsCarousel from "../layout/youtubereelscarousel";
 
@@ -14,6 +14,16 @@ const month = new Date().toLocaleString("en", {
 const SPOTIFY_PLAYLIST_URL = "https://open.spotify.com/playlist/0EqOvlPjXnWCXULExlmp6x?si=ch5_JEaaSy-HwN3roGnXiw";
 
 export default function TrendingThisMonth(): ReactElement {
+  const [search, setSearch] = useState("");
+  const [selectedIndex, setSelectedIndex] = useState<number | undefined>(undefined);
+  const results = useMemo(() => {
+    const term = search.trim().toLocaleLowerCase();
+    if (!term) return [];
+    return TRENDING.map((track, index) => ({ track, index })).filter(({ track }) =>
+      [track.title, track.artist, track.caption].some((value) => value?.toLocaleLowerCase().includes(term))
+    ).slice(0, 8);
+  }, [search]);
+
   return (
     <div
       className="yrc-trending-section"
@@ -39,7 +49,7 @@ export default function TrendingThisMonth(): ReactElement {
             aria-label="Trending this month"
             className="yrc-trending-carousel"
           >
-            <YouTubeReelsCarousel reels={TRENDING} />
+            <YouTubeReelsCarousel reels={TRENDING} activeIndex={selectedIndex} />
           </section>
 
           <div className="yrc-spotify-wrap">
