@@ -74,7 +74,7 @@ export default function LoginPage() {
           </div>
         </section>
 
-        <GlassPanel eyebrow="WELCOME TO DOBA" title={mode === 'signin' ? 'Sign in to your studio' : 'Create your artist account'}>
+        <GlassPanel eyebrow="WELCOME TO DOBA" title={mode === 'signin' ? 'Sign in to DOBA' : 'Create your DOBA account'}>
           {params.get('oauth') === 'failed' && (
             <p className="gerror mb-4" role="alert">Google sign-in was not completed. Please try again.</p>
           )}
