@@ -12,6 +12,10 @@ const ArtistProfilePage = lazy(() => import('./pages/ArtistProfilePage'));
 const AudiencePage = lazy(() => import('./pages/AudiencePage'));
 const HowItWorksPage = lazy(() => import('./pages/HowItWorksPage'));
 const SubmitPage = lazy(() => import('./pages/SubmitPage'));
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const StudioPage = lazy(() => import('./pages/StudioPage'));
+const PublicArtistPage = lazy(() => import('./pages/PublicArtistPage'));
+const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
 const AdminOverview = lazy(() => import('./pages/admin/AdminOverview'));
 const AdminSubmissions = lazy(() => import('./pages/admin/AdminSubmissions'));
@@ -28,11 +32,15 @@ export default function App() {
               <Route path="playlists" element={<PlaylistsPage />} />
               <Route path="artists" element={<ArtistsPage />} />
               <Route path="artists/:artistId" element={<ArtistProfilePage />} />
+              <Route path="artist/:slug" element={<PublicArtistPage />} />
+              <Route path="settings" element={<SettingsPage />} />
               <Route path="audience" element={<AudiencePage />} />
               <Route path="how-it-works" element={<HowItWorksPage />} />
               <Route path="submit" element={<SubmitPage />} />
+              <Route path="login" element={<LoginPage />} />
               <Route path="*" element={<NotFound />} />
             </Route>
+            <Route path="studio" element={<StudioPage />} />
             <Route path="admin" element={<AdminLayout />}>
               <Route index element={<AdminOverview />} />
               <Route path="submissions" element={<AdminSubmissions />} />

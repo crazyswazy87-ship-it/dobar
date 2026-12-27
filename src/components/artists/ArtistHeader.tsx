@@ -6,6 +6,23 @@ import { Artwork } from './Artwork';
 
 const DEFAULT_ACCENT = '#1f6b43';
 
+export function hasActiveArtistSubscription(artist: Artist, now = Date.now()): boolean {
+  if (!artist.profileClaimVerified || !artist.subscriptionActive || !artist.subscriptionEndsAt) return false;
+  const expiry = Date.parse(artist.subscriptionEndsAt);
+  return Number.isFinite(expiry) && expiry > now;
+}
+
+export function ArtistVerifiedBadge({ artist, className = '' }: { artist: Artist; className?: string }) {
+  if (!hasActiveArtistSubscription(artist)) return null;
+  return (
+    <span className={`inline-flex items-center gap-1.5 rounded-full border border-sky-200/30 bg-sky-300/10 px-3 py-1 text-xs font-semibold text-sky-100 ${className}`}
+      title="Artist identity verified and DOBA subscription active">
+      <BadgeCheck size={16} aria-hidden="true" />
+      Verified artist
+    </span>
+  );
+}
+
 export function ArtistHeader({ artist, stats }: { artist: Artist; stats: ArtistListenerStats | null }) {
   const accent = artist.accent ?? DEFAULT_ACCENT;
   const month = stats ? changeOver(stats, 30) : null;
@@ -26,11 +43,7 @@ export function ArtistHeader({ artist, stats }: { artist: Artist; stats: ArtistL
           className="h-40 w-40 shrink-0 text-6xl shadow-[0_18px_50px_-12px_rgba(0,0,0,0.6)] sm:h-52 sm:w-52"
         />
         <div className="min-w-0 flex-1">
-          {artist.verified && (
-            <p className="mb-1 flex items-center justify-center gap-1.5 text-sm font-semibold sm:justify-start">
-              <BadgeCheck size={20} aria-hidden="true" className="text-sky-300" /> Verified artist
-            </p>
-          )}
+          <ArtistVerifiedBadge artist={artist} className="mb-2" />
           <h1
             id="artist-name"
             className="line-clamp-3 wrap-break-words font-[family-name:var(--font-display)] text-[clamp(2.25rem,8vw,5.5rem)] leading-[1.02] tracking-tight"

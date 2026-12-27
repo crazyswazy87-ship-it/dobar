@@ -384,3 +384,6 @@ dialog.gdialog[open] > .glass {
 }
 
 }
+
+/* Personal DOBA liquid-glass controls. */
+.glass { --blur: var(--user-glass-blur, 18px); --sat: var(--user-glass-saturation, 1.5); --glass-r: var(--user-glass-radius, 24px); --fill: color-mix(in srgb, var(--glass-surface) calc(var(--user-glass-opacity, .82) * 100%), transparent); }

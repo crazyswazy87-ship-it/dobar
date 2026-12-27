@@ -77,8 +77,12 @@ export interface Artist {
   /** Hex colour for the profile header gradient. Optional. */
   accent?: string;
 
-  /** Shows the verified badge on the artist profile. Optional. */
-  verified?: boolean;
+  /** Set only by trusted server/admin logic after artist ownership is verified. */
+  profileClaimVerified?: boolean;
+  /** Public projection of the paid artist subscription; never client-editable. */
+  subscriptionActive?: boolean;
+  /** ISO expiry timestamp for the public subscription badge projection. */
+  subscriptionEndsAt?: string | null;
 }
 
 
@@ -210,3 +214,7 @@ export interface ArtistListenerStats {
   /** Dated readings, oldest or newest first (sorted on read). */
   snapshots: ListenerSnapshot[];
 }
+
+export interface ArtistProfileRecord {id:string;ownerUserId:string;slug:string;displayName:string;bio:string;imageUrl:string;tagline:string;spotifyUrl:string;instagramUrl:string;tiktokUrl:string;youtubeUrl:string;websiteUrl:string;showStats:boolean;verified:boolean;subscriptionActive:boolean;createdAt:string;updatedAt:string}
+export interface ArtistMonthlyStat {id:string;artistProfileId:string;month:string;streams:number;monthlyListeners:number;source:'manual'|'apify';capturedAt:string}
+export interface TrackSubscription {id:string;ownerUserId:string;artistProfileId:string;trackTitle:string;spotifyUrl:string;playlistName:string;amountKes:number;status:'requested'|'pending_payment'|'active'|'expired'|'cancelled';startsAt:string|null;endsAt:string|null;renewalConsent:boolean;createdAt:string}

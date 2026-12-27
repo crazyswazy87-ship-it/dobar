@@ -1,17 +1,10 @@
 import { NotConfiguredError, type DataProvider } from '../contracts';
 import { isAppwriteConfigured } from './schema';
+import { createEmailAccount, getAuthState, signInWithEmail, signOutCurrentUser, startGoogleSignIn } from './auth';
 
 /**
- * APPWRITE PROVIDER — skeleton only, NOT implemented or tested.
- *
- * When you are ready:
- *   1. npm i appwrite
- *   2. Create the database from schema.ts and fill the VITE_APPWRITE_* env vars.
- *   3. Implement each method below with `Databases`, `Account` and `Teams`
- *      (docs/APPWRITE.md lists exactly what to do), using the mappers in mappers.ts.
- *   4. Set VITE_DATA_PROVIDER=appwrite.
- *
- * No component needs to change: they only talk to the DataProvider contract.
+ * Appwrite data provider. Catalogue and submission persistence remain intentionally
+ * disabled until their collection mappers and permissions are implemented.
  */
 export function createAppwriteProvider(): DataProvider {
   const nope = (what: string) => async (): Promise<never> => {
@@ -22,7 +15,7 @@ export function createAppwriteProvider(): DataProvider {
 
   return {
     id: 'appwrite',
-    capabilities: { hasBackend: true, canEditCatalog: true },
+    capabilities: { hasBackend: true, canEditCatalog: false },
     catalog: {
       listPlaylists: nope('listPlaylists'),
       getPlaylistBySlug: nope('getPlaylistBySlug'),
@@ -36,15 +29,17 @@ export function createAppwriteProvider(): DataProvider {
       submit: async () => ({
         status: 'failed',
         persisted: false,
-        error: 'Appwrite is selected but not implemented yet.',
+        error: 'Appwrite submissions are not implemented yet.',
       }),
       adminList: nope('adminList'),
       adminUpdate: nope('adminUpdate'),
     },
     auth: {
-      getState: async () => ({ mode: 'unconfigured' }),
-      signIn: nope('signIn'),
-      signOut: nope('signOut'),
+      getState: getAuthState,
+      signIn: signInWithEmail,
+      signUp: createEmailAccount,
+      signInWithGoogle: startGoogleSignIn,
+      signOut: signOutCurrentUser,
     },
   };
 }
