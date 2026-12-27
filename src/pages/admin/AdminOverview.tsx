@@ -50,6 +50,7 @@ export default function AdminOverview() {
               <div className="min-w-0">
                 <strong className="block truncate">{user.displayName}</strong>
                 <p className="muted text-xs">{user.role === 'artist' ? 'Artist account' : 'Fan account'} · {new Date(user.joinedAt).toLocaleDateString()}</p>
+                <p className="muted text-xs">{user.email}</p>
                 <span className="muted text-xs">Status: {user.status}</span>
               </div>
               {user.status === 'new' && <button type="button" onClick={() => markReviewed(user)} disabled={updating === user.id} className="rounded-full border border-[var(--glass-border)] px-4 py-2 text-xs font-semibold disabled:opacity-50">{updating === user.id ? 'Saving…' : 'Mark reviewed'}</button>}
