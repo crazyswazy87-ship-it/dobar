@@ -42,18 +42,19 @@ export default function TrendingThisMonth(): ReactElement {
           Top 65 tracks across Kenya’s streaming scene.
         </p>
 
-        <div className="mx-auto mt-7 w-[min(92%,560px)] text-left">
+        <div className="doba-trending-search-wrap">
+          <p className="doba-search-kicker">FIND YOUR NEXT REPLAY</p>
           <label htmlFor="doba-trending-search" className="sr-only">Search trending tracks and artists</label>
-          <div className="flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.06] px-5 py-3 shadow-lg backdrop-blur-xl focus-within:border-emerald-400/70">
-            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 shrink-0 text-emerald-400" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-            <input id="doba-trending-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search a track or artist..." autoComplete="off" className="w-full bg-transparent text-sm text-white outline-none placeholder:text-white/45" />
-            {search && <button type="button" onClick={() => setSearch("")} className="text-xs text-white/60 transition hover:text-white">Clear</button>}
+          <div className="doba-search-shell">
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="doba-search-icon" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="doba-trending-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search a track or artist..." autoComplete="off" className="doba-search-input" />
+            {search && <button type="button" onClick={() => setSearch("")} className="doba-search-clear">Clear</button>}
           </div>
-          {search.trim() && <div className="mt-2 overflow-hidden rounded-2xl border border-white/10 bg-[#101411]/95 shadow-2xl backdrop-blur-xl" role="listbox" aria-label="Matching tracks">
-            {results.length ? results.map(({ track, index }) => <button key={track.id} type="button" role="option" aria-selected={selectedIndex === index} onClick={() => { setSelectedIndex(index); setSearch(track.title || track.artist || track.caption || ""); }} className="flex w-full items-center justify-between gap-4 border-b border-white/[0.06] px-5 py-3 text-left transition last:border-0 hover:bg-emerald-400/10">
-              <span className="min-w-0"><span className="block truncate text-sm font-semibold text-white">{track.title || track.caption}</span><span className="block truncate text-xs text-white/55">{track.artist || "Artist details coming soon"}</span></span>
-              <span className="shrink-0 text-[11px] font-semibold text-emerald-400">PLAY #{index + 1}</span>
-            </button>) : <p className="px-5 py-4 text-sm text-white/55">No matching tracks in this month’s Top 65.</p>}
+          {search.trim() && <div className="doba-search-results" role="listbox" aria-label="Matching tracks">
+            {results.length ? results.map(({ track, index }) => <button key={track.id} type="button" role="option" aria-selected={selectedIndex === index} onClick={() => { setSelectedIndex(index); setSearch(track.title || track.artist || track.caption || ""); }} className="doba-search-result">
+              <span className="min-w-0"><span className="doba-search-result-title">{track.title || track.caption}</span><span className="doba-search-result-artist">{track.artist || "Artist details coming soon"}</span></span>
+              <span className="doba-search-result-action">PLAY #{index + 1}</span>
+            </button>) : <p className="doba-search-empty">No matching tracks in this month’s Top 65.</p>}
           </div>}
         </div>
       </header>
