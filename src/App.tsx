@@ -13,6 +13,7 @@ const AudiencePage = lazy(() => import('./pages/AudiencePage'));
 const HowItWorksPage = lazy(() => import('./pages/HowItWorksPage'));
 const SubmitPage = lazy(() => import('./pages/SubmitPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
+const StudioPage = lazy(() => import('./pages/StudioPage'));
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
 const AdminOverview = lazy(() => import('./pages/admin/AdminOverview'));
 const AdminSubmissions = lazy(() => import('./pages/admin/AdminSubmissions'));
@@ -35,7 +36,7 @@ export default function App() {
               <Route path="login" element={<LoginPage />} />
               <Route path="*" element={<NotFound />} />
             </Route>
-            <Route path="studio" element={<LoginPage />} />
+            <Route path="studio" element={<StudioPage />} />
             <Route path="admin" element={<AdminLayout />}>
               <Route index element={<AdminOverview />} />
               <Route path="submissions" element={<AdminSubmissions />} />
