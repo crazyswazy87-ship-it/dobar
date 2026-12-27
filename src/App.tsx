@@ -16,7 +16,6 @@ const PublicArtistPage = lazy(() => import('./pages/PublicArtistPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
 const AdminOverview = lazy(() => import('./pages/admin/AdminOverview'));
-const AdminSubmissions = lazy(() => import('./pages/admin/AdminSubmissions'));
 const AdminCatalog = lazy(() => import('./pages/admin/AdminCatalog'));
 const AdminTrackSubscriptions = lazy(() => import('./pages/admin/AdminTrackSubscriptions'));
 
@@ -42,7 +41,6 @@ export default function App() {
             <Route path="studio" element={<StudioPage />} />
             <Route path="admin" element={<AdminLayout />}>
               <Route index element={<AdminOverview />} />
-              <Route path="submissions" element={<AdminSubmissions />} />
               <Route path="catalog" element={<AdminCatalog />} />
               <Route path="track-subscriptions" element={<AdminTrackSubscriptions />} />
             </Route>
