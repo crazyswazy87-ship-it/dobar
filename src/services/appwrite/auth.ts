@@ -24,6 +24,7 @@ export async function getAuthState(): Promise<AuthState> {
 
 export async function signInWithEmail(email: string, password: string): Promise<AuthState> {
   await account().createEmailPasswordSession({ email: email.trim(), password });
+  await account().updatePrefs({ dobaRole: role, onboardingStatus: 'new' });
   return getAuthState();
 }
 
@@ -31,6 +32,7 @@ export async function createEmailAccount(
   email: string,
   password: string,
   name: string,
+  role: 'fan' | 'artist',
 ): Promise<AuthState> {
   await account().create({ userId: ID.unique(), email: email.trim(), password, name: name.trim() });
   await account().createEmailPasswordSession({ email: email.trim(), password });
