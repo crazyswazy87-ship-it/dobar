@@ -93,8 +93,8 @@ export default function LoginPage() {
               <div>
                 <span className="mb-2 block text-sm font-semibold">I am joining DOBA as</span>
                 <div className="grid grid-cols-2 gap-2">
-                  <button type="button" onClick={() => setRole('fan')} className={\`rounded-2xl border p-3 text-left transition \${role === 'fan' ? 'border-[var(--accent)] bg-[var(--accent)]/10' : 'border-[var(--glass-border)]'}\`}><strong className="block">Fan</strong><span className="muted text-xs">Discover and follow music</span></button>
-                  <button type="button" onClick={() => setRole('artist')} className={\`rounded-2xl border p-3 text-left transition \${role === 'artist' ? 'border-[var(--accent)] bg-[var(--accent)]/10' : 'border-[var(--glass-border)]'}\`}><strong className="block">Artist</strong><span className="muted text-xs">Build your artist presence</span></button>
+                  <button type="button" onClick={() => setRole('fan')} className={`rounded-2xl border p-3 text-left transition ${role === 'fan' ? 'border-[var(--accent)] bg-[var(--accent)]/10' : 'border-[var(--glass-border)]'}`}><strong className="block">Fan</strong><span className="muted text-xs">Discover and follow music</span></button>
+                  <button type="button" onClick={() => setRole('artist')} className={`rounded-2xl border p-3 text-left transition ${role === 'artist' ? 'border-[var(--accent)] bg-[var(--accent)]/10' : 'border-[var(--glass-border)]'}`}><strong className="block">Artist</strong><span className="muted text-xs">Build your artist presence</span></button>
                 </div>
               </div>
             </>}
