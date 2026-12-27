@@ -160,6 +160,7 @@ export const COLLECTIONS = {
     attributes: [
       s('userId', 64, true),
       s('displayName', 120, true),
+      { key: 'email', type: 'email', size: 254, required: true },
       { key: 'role', type: 'enum', required: true, elements: ['fan', 'artist'] },
       { key: 'status', type: 'enum', required: true, elements: ['new', 'reviewed', 'active', 'suspended'], default: 'new' },
       { key: 'joinedAt', type: 'datetime', required: true },
