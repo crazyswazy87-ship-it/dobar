@@ -1,4 +1,4 @@
-import { Account, ID } from 'appwrite';
+import { Account, Functions, ID } from 'appwrite';
 import { getAppwriteClient } from './client';
 import { isAppwriteConfigured } from './schema';
 import type { AuthState } from '../contracts';
@@ -25,6 +25,21 @@ export async function getAuthState(): Promise<AuthState> {
 export async function signInWithEmail(email: string, password: string): Promise<AuthState> {
   await account().createEmailPasswordSession({ email: email.trim(), password });
   await account().updatePrefs({ dobaRole: role, onboardingStatus: 'new' });
+  const profileFunctionId = import.meta.env.VITE_APPWRITE_USER_PROFILE_FUNCTION_ID ?? '';
+  if (profileFunctionId) {
+    const jwt = await account().createJWT();
+    const execution = await new Functions(getAppwriteClient()).createExecution({
+      functionId: profileFunctionId,
+      body: JSON.stringify({ action: 'register', role, displayName: name.trim() }),
+      async: false,
+      path: '/',
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-appwrite-user-jwt': jwt.jwt },
+    });
+    if (execution.status !== 'completed') throw new Error('Your account was created, but DOBA could not finish setting up your profile. Please contact support.');
+    const result = JSON.parse(execution.responseBody || '{}');
+    if (!result.ok) throw new Error(result.error || 'Your account was created, but profile setup needs assistance.');
+  }
   return getAuthState();
 }
 
