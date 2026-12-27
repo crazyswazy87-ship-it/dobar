@@ -21,7 +21,6 @@ export default function LoginPage() {
   const navigate = useNavigate();
 
   const configured = api.id === 'appwrite';
-  const googleEnabled = Boolean(api.auth.signInWithGoogle);
   const submitEnabled = configured && (mode === 'signin' || Boolean(api.auth.signUp));
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -49,14 +48,6 @@ export default function LoginPage() {
     }
   }
 
-  function googleSignIn() {
-    setError('');
-    try {
-      api.auth.signInWithGoogle?.();
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Google sign-in could not start.');
-    }
-  }
 
   return (
     <main className="wrap min-h-[75svh] py-12 sm:py-20">
@@ -106,12 +97,7 @@ export default function LoginPage() {
               {busy ? 'Please wait…' : mode === 'signin' ? 'Continue to DOBA' : 'Create account'}
             </GlassButton>
           </form>
-          {googleEnabled && mode === 'signin' && (
-            <>
-              <div className="my-5 flex items-center gap-3"><span className="h-px flex-1 bg-[var(--glass-border)]" /><span className="muted text-xs">OR</span><span className="h-px flex-1 bg-[var(--glass-border)]" /></div>
-              <GlassButton type="button" onClick={googleSignIn} className="w-full justify-center">Continue with Google</GlassButton>
-            </>
-          )}
+
           <p className="muted mt-5 text-center text-xs leading-5">
             New accounts are added to DOBA's recent registrations for review. Artist status does not automatically grant a verified badge or subscription benefits.
           </p>
