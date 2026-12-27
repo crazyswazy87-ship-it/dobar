@@ -77,8 +77,12 @@ export interface Artist {
   /** Hex colour for the profile header gradient. Optional. */
   accent?: string;
 
-  /** Shows the verified badge on the artist profile. Optional. */
-  verified?: boolean;
+  /** Set only by trusted server/admin logic after artist ownership is verified. */
+  profileClaimVerified?: boolean;
+  /** Public projection of the paid artist subscription; never client-editable. */
+  subscriptionActive?: boolean;
+  /** ISO expiry timestamp for the public subscription badge projection. */
+  subscriptionEndsAt?: string | null;
 }
 
 
