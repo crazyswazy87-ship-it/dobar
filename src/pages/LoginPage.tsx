@@ -58,7 +58,7 @@ export default function LoginPage() {
 
   return (
     <main className="wrap min-h-[75svh] py-12 sm:py-20">
-      <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-[1fr_ minmax(20rem,26rem)]">
+      <div className="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,26rem)]">
         <section className="max-w-xl">
           <p className="eyebrow mb-4">DOBA ARTIST STUDIO</p>
           <h1 className="display text-5xl sm:text-7xl">Your music.<br />Your space.</h1>
