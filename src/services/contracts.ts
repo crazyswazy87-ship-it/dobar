@@ -41,7 +41,7 @@ export type AuthState =
 export interface AuthApi {
   getState(): Promise<AuthState>;
   signIn(email: string, password: string): Promise<AuthState>;
-  signUp?(email: string, password: string, name: string): Promise<AuthState>;
+  signUp?(email: string, password: string, name: string, role: 'fan' | 'artist'): Promise<AuthState>;
   signInWithGoogle?(): void;
   signOut(): Promise<AuthState>;
 }
