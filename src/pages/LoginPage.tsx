@@ -6,10 +6,12 @@ import { GlassPanel } from '../components/glass/GlassPanel';
 import { api } from '../services';
 
 type Mode = 'signin' | 'signup';
+type AccountRole = 'fan' | 'artist';
 
 export default function LoginPage() {
   const [mode, setMode] = useState<Mode>('signin');
   const [name, setName] = useState('');
+  const [role, setRole] = useState<AccountRole>('fan');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -31,9 +33,9 @@ export default function LoginPage() {
     try {
       const state = mode === 'signin'
         ? await api.auth.signIn(email, password)
-        : await api.auth.signUp!(email, password, name);
+        : await api.auth.signUp!(email, password, name, role);
       if (state.mode === 'signed-in') {
-        setNotice('You are signed in. Artist profile access is managed separately.');
+        setNotice(role === 'artist' ? 'Your artist account is ready. DOBA will review your new account.' : 'Your fan account is ready. Welcome to DOBA.');
         navigate('/studio', { replace: true });
       } else if (state.mode === 'unconfigured') {
         setError('Authentication is not configured for this deployment yet.');
@@ -86,7 +88,16 @@ export default function LoginPage() {
             <button type="button" className={`rounded-full px-3 py-2 text-sm font-semibold ${mode === 'signup' ? 'bg-[var(--accent)] text-black' : 'muted'}`} onClick={() => { setMode('signup'); setError(''); }}>Create account</button>
           </div>
           <form onSubmit={submit} className="space-y-4">
-            {mode === 'signup' && <GlassField label="Your name" autoComplete="name" value={name} onChange={e => setName(e.target.value)} required minLength={2} />}
+            {mode === 'signup' && <>
+              <GlassField label="Your name" autoComplete="name" value={name} onChange={e => setName(e.target.value)} required minLength={2} />
+              <div>
+                <span className="mb-2 block text-sm font-semibold">I am joining DOBA as</span>
+                <div className="grid grid-cols-2 gap-2">
+                  <button type="button" onClick={() => setRole('fan')} className={\`rounded-2xl border p-3 text-left transition \${role === 'fan' ? 'border-[var(--accent)] bg-[var(--accent)]/10' : 'border-[var(--glass-border)]'}\`}><strong className="block">Fan</strong><span className="muted text-xs">Discover and follow music</span></button>
+                  <button type="button" onClick={() => setRole('artist')} className={\`rounded-2xl border p-3 text-left transition \${role === 'artist' ? 'border-[var(--accent)] bg-[var(--accent)]/10' : 'border-[var(--glass-border)]'}\`}><strong className="block">Artist</strong><span className="muted text-xs">Build your artist presence</span></button>
+                </div>
+              </div>
+            </>}
             <GlassField label="Email address" type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required />
             <GlassField label="Password" type="password" autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} value={password} onChange={e => setPassword(e.target.value)} required minLength={8} hint="Use at least 8 characters." />
             {error && <p className="gerror" role="alert">{error}</p>}
@@ -102,7 +113,7 @@ export default function LoginPage() {
             </>
           )}
           <p className="muted mt-5 text-center text-xs leading-5">
-            Creating an account does not automatically grant access to an existing artist profile. Profile ownership is verified separately.
+            New accounts are added to DOBA's recent registrations for review. Artist status does not automatically grant a verified badge or subscription benefits.
           </p>
           <p className="mt-5 text-center text-sm"><Link className="underline underline-offset-4" to="/">Back to DOBA</Link></p>
         </GlassPanel>
