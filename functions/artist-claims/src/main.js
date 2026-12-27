@@ -51,6 +51,11 @@ export default async ({ req, res, log, error }) => {
       return res.json({ ok: false, error: 'That artist profile could not be found.' }, 404);
     }
 
+    const artist = await db.getDocument(databaseId, 'artists', artistId);
+    if (artist.profileClaimVerified) {
+      return res.json({ ok: false, error: 'This artist profile is already verified. Contact DOBA support if you believe this is incorrect.' }, 409);
+    }
+
     const existing = await db.listDocuments(databaseId, 'artist_claims', [
       Query.equal('artistId', artistId),
       Query.equal('userId', user.$id),
@@ -58,6 +63,15 @@ export default async ({ req, res, log, error }) => {
       Query.limit(1),
     ]);
     if (existing.total > 0) return res.json({ ok: false, error: 'You already have a pending request for this artist.' }, 409);
+
+    const userPending = await db.listDocuments(databaseId, 'artist_claims', [
+      Query.equal('userId', user.$id),
+      Query.equal('status', 'pending'),
+      Query.limit(4),
+    ]);
+    if (userPending.total >= 3) {
+      return res.json({ ok: false, error: 'You have reached the limit of three pending artist claims. Wait for a review before submitting another.' }, 429);
+    }
 
     const created = await db.createDocument(
       databaseId,
