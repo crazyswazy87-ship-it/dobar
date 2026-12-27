@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
-import { Inbox, LayoutDashboard, ListMusic, LogOut, ShieldAlert } from 'lucide-react';
+import { LayoutDashboard, ListMusic, LogOut, ShieldAlert, CreditCard } from 'lucide-react';
 import { Backdrop } from '../../components/layout/Backdrop';
 import { Brand, GlassButton, GlassField, GlassFilters, GlassPanel, GlassThemeToggle, LiquidGlass } from '../../components/glass';
 import { useAsync } from '../../hooks/useAsync';
@@ -10,8 +10,8 @@ import { cn } from '../../lib/utils';
 
 const NAV = [
   { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
-  { to: '/admin/submissions', label: 'Submissions', icon: Inbox },
   { to: '/admin/catalog', label: 'Playlists & data', icon: ListMusic },
+  { to: '/admin/track-subscriptions', label: 'Track subscriptions', icon: CreditCard },
 ] as const;
 
 function Login({ onState }: { onState: (s: AuthState) => void }) {

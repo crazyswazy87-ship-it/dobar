@@ -19,11 +19,14 @@ export interface YouTubeReel {
   video: string;
   caption?: string;
   label?: string;
+  title?: string;
+  artist?: string;
 }
 
 export interface YouTubeReelsCarouselProps {
   reels: YouTubeReel[];
   initialIndex?: number;
+  activeIndex?: number;
   autoPlay?: boolean;
   startMuted?: boolean;
   startVolume?: number;
@@ -275,6 +278,7 @@ function CloseIcon(): ReactElement {
 export function YouTubeReelsCarousel({
   reels,
   initialIndex = 0,
+  activeIndex: externalActiveIndex,
   autoPlay = true,
   startMuted = true,
   startVolume = 50,
@@ -508,6 +512,12 @@ export function YouTubeReelsCarousel({
     },
     [total],
   );
+
+  useEffect(() => {
+    if (typeof externalActiveIndex === "number" && total > 0) {
+      goTo(externalActiveIndex);
+    }
+  }, [externalActiveIndex, goTo, total]);
 
   const next = useCallback(() => {
     if (total <= 1) {
