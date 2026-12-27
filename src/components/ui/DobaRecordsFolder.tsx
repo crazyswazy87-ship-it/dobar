@@ -176,14 +176,14 @@ export default function DobaRecordsFolder() {
     >
       <div className="doba-folder-container">
         <p className="doba-folder-eyebrow">
-          THE DOBA CATALOGUE
+          MUSIC, CURATED BY DOBA
         </p>
 
         <h2
           id="doba-records-title"
           className="yrc-heading"
         >
-          MADOBA
+          THE DOBA COLLECTION
         </h2>
 
         <Reveal delay={0.08}>
