@@ -1,43 +1,33 @@
 # DOBA artist verification and subscriptions
 
+## Registration and review
+
+Anyone can create an Artist account directly. DOBA does not require an artist to claim an existing catalogue entry before registering. The Admin Overview lists recently joined users, including name, email, account type and join date. Admins can mark a new registration as reviewed.
+
+Reviewing a registration is an internal operational step. It does not grant access to another artist's existing catalogue record, create a public artist profile, activate a subscription, or grant the paid verified badge.
+
 ## Public badge rule
 
-Show the public **Verified artist** badge only when all three conditions are true:
-
-1. The artist profile claim has been approved by DOBA.
-2. The trusted public artist projection has `subscriptionActive = true`.
+Show the public **Verified artist** badge only when:
+1. DOBA has approved/verified the artist's public artist profile through a trusted admin workflow.
+2. The public artist record has `subscriptionActive = true`.
 3. `subscriptionEndsAt` is a valid timestamp later than the current time.
 
-The UI helper applies the expiry check as a display safeguard. The backend remains authoritative and must update the public projection when a subscription expires, is refunded, or is cancelled.
+A signed-in account or Artist account role alone is not verification. An active payment without DOBA's artist verification is not enough either.
 
-A signed-in account alone is not verified. An approved profile claim alone is not enough for this paid badge. An active payment without an approved artist claim is not enough either.
+## Subscription records
 
-## Private records
+The private `artist_subscriptions` collection stores artistId, ownerUserId, status, startedAt, endsAt, renewalConsent and paymentReference. It is admin-only. Never expose payment references or account ownership details publicly.
 
-- `artist_claims`: artistId, userId, status, evidenceNote.
-- `artist_subscriptions`: artistId, ownerUserId, status, startedAt, endsAt, renewalConsent, paymentReference.
+The public `artists` projection uses `profileClaimVerified`, `subscriptionActive` and `subscriptionEndsAt`. Only trusted server functions or admin workflows may write these fields.
 
-Both collections are admin-only. Never expose payment references or account ownership details to public visitors.
+## Renewal and expiry
 
-## Public artist projection
+- Monthly subscription price: KSh 500 per track (playlist placement product).
+- Automatic renewal STK Push is permitted only when the artist explicitly consents.
+- Without consent, send renewal reminders five days before expiry and ask the artist to renew manually by the available contact channels.
+- On expiry without a verified renewal, set the subscription to expired, clear the public active projection and remove the badge.
 
-The existing public `artists` record gets:
-- `profileClaimVerified` (boolean)
-- `subscriptionActive` (boolean)
-- `subscriptionEndsAt` (datetime)
+## Not yet deployed
 
-Only a trusted server function or admin workflow may write these fields. Do not let artists set them from the browser.
-
-## Payment and expiry workflow
-
-1. Artist submits a profile claim.
-2. Admin verifies representation and approves the claim.
-3. Artist chooses the monthly subscription and explicitly chooses whether to allow automatic renewal.
-4. A trusted payment integration verifies the M-Pesa callback before marking the subscription active.
-5. The backend updates the artist public projection.
-6. If renewal consent is true, request renewal by STK push at the configured renewal point. If false, do not initiate STK push; send renewal reminders five days before expiry and direct the artist to renew manually.
-7. On expiry without a verified renewal, set status to expired and clear the public active projection. The badge disappears.
-
-## Important
-
-This repository change defines the data model and front-end display rule. It does not implement M-Pesa callback verification, scheduled expiry processing, Appwrite permissions deployment, or profile-claim review UI. Those must be implemented server-side before the badge is treated as production proof of payment.
+This repository contains the data model and policy only. M-Pesa callback verification, scheduled expiry processing, subscription administration and the trusted artist verification workflow still require backend implementation and Appwrite deployment. Do not treat a client-side flag as payment proof.
