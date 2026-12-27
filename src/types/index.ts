@@ -214,3 +214,7 @@ export interface ArtistListenerStats {
   /** Dated readings, oldest or newest first (sorted on read). */
   snapshots: ListenerSnapshot[];
 }
+
+export interface ArtistProfileRecord {id:string;ownerUserId:string;slug:string;displayName:string;bio:string;imageUrl:string;tagline:string;spotifyUrl:string;instagramUrl:string;tiktokUrl:string;youtubeUrl:string;websiteUrl:string;showStats:boolean;verified:boolean;subscriptionActive:boolean;createdAt:string;updatedAt:string}
+export interface ArtistMonthlyStat {id:string;artistProfileId:string;month:string;streams:number;monthlyListeners:number;source:'manual'|'apify';capturedAt:string}
+export interface TrackSubscription {id:string;ownerUserId:string;artistProfileId:string;trackTitle:string;spotifyUrl:string;playlistName:string;amountKes:number;status:'requested'|'pending_payment'|'active'|'expired'|'cancelled';startsAt:string|null;endsAt:string|null;renewalConsent:boolean;createdAt:string}
