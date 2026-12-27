@@ -1870,3 +1870,23 @@ body.dark .yrc-root,
 @media (prefers-reduced-motion: reduce) {
   .yrc-card .yrc-track-meta { transition: none; }
 }
+
+
+/* Ranking chip sits inside the compact hover metadata panel. */
+.yrc-card .yrc-track-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 18px;
+  margin-bottom: 2px;
+  padding: 0 6px;
+  border: 1px solid rgba(52, 211, 153, .34);
+  border-radius: 5px;
+  background: rgba(16, 185, 129, .14);
+  color: #6ee7b7;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .04em;
+}
