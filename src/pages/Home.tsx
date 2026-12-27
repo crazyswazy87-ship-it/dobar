@@ -1,9 +1,7 @@
 import { FaqSection } from '../components/sections/FaqSection';
 import { FeaturedMusic } from '../components/sections/FeaturedMusic';
 import { FeaturedPlaylists } from '../components/sections/FeaturedPlaylists';
-import { FinalCta } from '../components/sections/FinalCta';
 import { HowItWorks } from '../components/sections/HowItWorks';
-import { SubmissionOptions } from '../components/sections/SubmissionOptions';
 import { SmoothScroll } from '../components/layout/SmoothScroll';
 import { ZoomParallax } from '../components/ui/zoom-parallax';
 import { PARALLAX_IMAGES } from '../lib/images';
@@ -40,11 +38,7 @@ export default function Home() {
 
       <HowItWorks />
 
-      <SubmissionOptions />
-
       <FaqSection />
-
-      <FinalCta />
     </>
   );
 }

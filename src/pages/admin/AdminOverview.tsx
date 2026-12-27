@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { GlassMetric, GlassPanel } from '../../components/glass';
+import { GlassButton, GlassMetric, GlassPanel } from '../../components/glass';
 import { useAsync } from '../../hooks/useAsync';
 import { useCatalog } from '../../hooks/useCatalog';
 import { api } from '../../services';
@@ -35,7 +35,7 @@ export default function AdminOverview() {
 
   return (
     <div className="grid gap-4">
-      <h1 className="display text-3xl">Overview</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="display text-3xl">Overview</h1><GlassButton to="/admin/track-subscriptions" kind="primary">Manage track subscriptions →</GlassButton></div>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <GlassMetric variant="subtle" label="New submissions" value={subs.status === 'ready' ? count('new') : null} />
         <GlassMetric variant="subtle" label="In review" value={subs.status === 'ready' ? count('in-review') : null} />

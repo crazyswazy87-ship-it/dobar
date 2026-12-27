@@ -10,7 +10,6 @@ const LINKS = [
   { to: '/', label: 'Home', end: true },
   { to: '/playlists', label: 'Playlists' },
   { to: '/artists', label: 'Artists' },
-  { to: '/audience', label: 'Audience' },
   { to: '/how-it-works', label: 'How it works' },
 ] as const;
 
@@ -117,8 +116,8 @@ export function GlassNavigation() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <GlassButton to="/submit" kind="primary" size="sm" className="hidden sm:inline-flex">
-              Submit music
+            <GlassButton to="/studio" kind="primary" size="sm" className="hidden sm:inline-flex">
+              Artist Studio
             </GlassButton>
             <GlassThemeToggle />
             <button
@@ -157,8 +156,8 @@ export function GlassNavigation() {
                   </li>
                 ))}
               </ul>
-              <GlassButton to="/submit" kind="primary" size="lg" className="mt-2 w-full">
-                Submit music
+              <GlassButton to="/studio" kind="primary" size="lg" className="mt-2 w-full">
+                Artist Studio
               </GlassButton>
             </LiquidGlass>
           </div>
