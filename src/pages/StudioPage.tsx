@@ -1,50 +1,10 @@
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { GlassButton } from '../components/glass/GlassButton';
-import { GlassPanel } from '../components/glass/GlassPanel';
-import { api, type AuthState } from '../services';
-
-export default function StudioPage() {
-  const [state, setState] = useState<AuthState | null>(null);
-  const [busy, setBusy] = useState(false);
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    let active = true;
-    api.auth.getState().then(value => {
-      if (active) setState(value);
-    }).catch(() => {
-      if (active) setState({ mode: 'signed-out' });
-    });
-    return () => { active = false; };
-  }, []);
-
-  async function signOut() {
-    setBusy(true);
-    try {
-      await api.auth.signOut();
-      navigate('/login', { replace: true });
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  if (!state) return <main className="wrap py-20"><p className="muted">Checking your session…</p></main>;
-  if (state.mode !== 'signed-in') {
-    return <main className="wrap py-16"><GlassPanel title="Your studio starts here" eyebrow="DOBA ARTIST STUDIO">
-      <p className="muted mb-5">Sign in to continue. You can create a Fan or Artist account in a few steps.</p>
-      <GlassButton kind="primary" to="/login">Sign in</GlassButton>
-    </GlassPanel></main>;
-  }
-
-  return <main className="wrap py-16">
-    <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-      <div><p className="eyebrow">DOBA ARTIST STUDIO</p><h1 className="display mt-2 text-4xl sm:text-6xl">Welcome{state.name ? `, ${state.name}` : ''}.</h1></div>
-      <GlassButton onClick={signOut} disabled={busy}>{busy ? 'Signing out…' : 'Sign out'}</GlassButton>
-    </div>
-    <GlassPanel title="Your account is ready" eyebrow="NEXT STEP">
-      <p className="muted max-w-2xl leading-7">{state.role === 'artist' ? 'Your artist account is registered. DOBA reviews recently joined artists before enabling artist profile tools and subscriptions. You do not need to claim an existing page to register.' : 'Your fan account is ready. Discover playlists, follow artists and explore the DOBA music community.'}</p>
-      <div className="mt-6"><GlassButton kind="primary" to={state.role === "artist" ? "/artists" : "/playlists"}>{state.role === "artist" ? "Explore DOBA artists" : "Explore playlists"}</GlassButton></div>
-    </GlassPanel>
-  </main>;
-}
+import {useEffect,useState,type FormEvent} from 'react';import {Settings2} from 'lucide-react';import {GlassButton,GlassField,GlassPanel,GlassMetric} from '../components/glass';import {api,type AuthState} from '../services';import {getMyArtistProfile,getArtistMonthlyStats,listMyTrackSubscriptions,saveMyArtistProfile} from '../services/appwrite/artistStudio';import type {ArtistProfileRecord,ArtistMonthlyStat,TrackSubscription} from '../types';
+const blank=(name='')=>({slug:'',displayName:name,bio:'',imageUrl:'',tagline:'',spotifyUrl:'',instagramUrl:'',tiktokUrl:'',youtubeUrl:'',websiteUrl:'',showStats:true});
+export default function StudioPage(){const [auth,setAuth]=useState<AuthState|null>(null),[profile,setProfile]=useState<ArtistProfileRecord|null>(null),[form,setForm]=useState(blank()),[stats,setStats]=useState<ArtistMonthlyStat[]>([]),[subs,setSubs]=useState<TrackSubscription[]>([]),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[saved,setSaved]=useState(false);
+useEffect(()=>{let live=true;api.auth.getState().then(async a=>{if(!live)return;setAuth(a);if(a.mode==='signed-in'&&a.role==='artist'){try{const [p,s]=await Promise.all([getMyArtistProfile(),listMyTrackSubscriptions()]);if(!live)return;setProfile(p);setSubs(s);if(p){setForm({slug:p.slug,displayName:p.displayName,bio:p.bio,imageUrl:p.imageUrl,tagline:p.tagline,spotifyUrl:p.spotifyUrl,instagramUrl:p.instagramUrl,tiktokUrl:p.tiktokUrl,youtubeUrl:p.youtubeUrl,websiteUrl:p.websiteUrl,showStats:p.showStats});setStats(await getArtistMonthlyStats(p.id))}else setForm(blank(a.name))}catch(e){if(live)setError(e instanceof Error?e.message:'Could not load studio.')}}}).catch(()=>{if(live)setAuth({mode:'signed-out'})}).finally(()=>{if(live)setLoading(false)});return()=>{live=false}},[]);
+const set=(k:keyof typeof form,v:string|boolean)=>setForm(o=>({...o,[k]:v}));async function save(e:FormEvent){e.preventDefault();setBusy(true);setError('');try{const p=await saveMyArtistProfile(form);setProfile(p);setSaved(true)}catch(e){setError(e instanceof Error?e.message:'Could not save profile')}finally{setBusy(false)}}
+if(loading||!auth)return <main className="wrap py-20 muted">Loading your studio…</main>;if(auth.mode!=='signed-in')return <main className="wrap py-16"><GlassPanel title="Your studio starts here"><p className="muted mb-5">Sign in or create an artist account to manage your DOBA presence.</p><GlassButton to="/login" kind="primary">Sign in / Join DOBA</GlassButton></GlassPanel></main>;if(auth.role!=='artist')return <main className="wrap py-16"><GlassPanel title="Fan account"><p className="muted">Artist Studio tools are available to Artist accounts.</p></GlassPanel></main>;
+return <main className="wrap py-10 sm:py-16"><header className="mb-8 flex flex-wrap items-center justify-between gap-4"><div><p className="eyebrow">DOBA ARTIST STUDIO</p><h1 className="display mt-2 text-4xl sm:text-6xl">Your space.</h1><p className="muted mt-2">Your music identity, all in one place.</p></div><GlassButton to="/settings"><Settings2 size={16}/> Settings</GlassButton></header>
+<div className="mb-6 grid gap-3 sm:grid-cols-3"><GlassMetric label="Monthly streams" value={stats[0]?.streams??'—'}/><GlassMetric label="Monthly listeners" value={stats[0]?.monthlyListeners??'—'}/><GlassMetric label="Track requests" value={subs.length}/></div>
+<div className="grid gap-5 lg:grid-cols-[1.2fr_.8fr]"><GlassPanel title="Artist identity" eyebrow="PUBLIC PROFILE"><form onSubmit={save} className="grid gap-4 sm:grid-cols-2"><GlassField label="Artist / stage name" value={form.displayName} onChange={e=>set('displayName',e.target.value)} required/><GlassField label="Public page slug" value={form.slug} onChange={e=>set('slug',e.target.value)} required hint="Example: your-name"/><GlassField label="Tagline" value={form.tagline} onChange={e=>set('tagline',e.target.value)} optional/><GlassField label="Profile image URL" type="url" value={form.imageUrl} onChange={e=>set('imageUrl',e.target.value)} optional/><div className="sm:col-span-2"><GlassField label="Artist bio" multiline value={form.bio} onChange={e=>set('bio',e.target.value)} optional/></div><GlassField label="Spotify artist URL" type="url" value={form.spotifyUrl} onChange={e=>set('spotifyUrl',e.target.value)} optional/><GlassField label="Instagram URL" type="url" value={form.instagramUrl} onChange={e=>set('instagramUrl',e.target.value)} optional/><GlassField label="TikTok URL" type="url" value={form.tiktokUrl} onChange={e=>set('tiktokUrl',e.target.value)} optional/><GlassField label="YouTube URL" type="url" value={form.youtubeUrl} onChange={e=>set('youtubeUrl',e.target.value)} optional/><GlassField label="Website / link-in-bio" type="url" value={form.websiteUrl} onChange={e=>set('websiteUrl',e.target.value)} optional/><label className="flex items-center gap-3 text-sm sm:col-span-2"><input type="checkbox" checked={form.showStats} onChange={e=>set('showStats',e.target.checked)}/> Show stream statistics publicly</label>{error&&<p className="gerror sm:col-span-2" role="alert">{error}</p>}{saved&&<p className="text-sm sm:col-span-2" role="status">Profile saved.</p>}<div className="flex flex-wrap gap-2 sm:col-span-2"><GlassButton kind="primary" type="submit" disabled={busy}>{busy?'Saving…':'Save profile'}</GlassButton>{profile&&<GlassButton to={'/artist/'+profile.slug}>Preview public page ↗</GlassButton>}</div></form></GlassPanel>
+<div className="grid content-start gap-5"><GlassPanel title="Artist status" eyebrow="DOBA"><p className="text-sm">{profile?.verified&&profile.subscriptionActive?'Verified artist':'Your profile is awaiting DOBA review and/or an active subscription.'}</p><p className="muted mt-3 text-xs">Registration alone does not grant a verified badge.</p></GlassPanel><GlassPanel title="Playlist subscriptions" eyebrow="TRACK PLACEMENTS"><p className="muted text-sm">KSh 500 per track, per month. Subscription checkout is not connected yet.</p><p className="mt-3 text-sm">{subs.length} requests</p>{subs.slice(0,5).map(s=><p key={s.id} className="mt-2 rounded-xl border border-[var(--glass-border)] p-3 text-sm">{s.trackTitle}<span className="muted block text-xs">{s.playlistName} · {s.status}</span></p>)}</GlassPanel><GlassPanel title="Monthly streams wrap" eyebrow="PERFORMANCE"><p className="muted text-sm">Only recorded Spotify/Apify snapshots appear here. No estimates are shown.</p>{stats.slice(0,6).map(s=><p key={s.id} className="flex justify-between border-b border-[var(--glass-border)] py-2 text-xs"><span>{s.month}</span><strong>{s.streams.toLocaleString()} streams</strong></p>)}</GlassPanel></div></div></main>}
