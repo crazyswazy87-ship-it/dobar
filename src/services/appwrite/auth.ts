@@ -71,3 +71,28 @@ export async function signOutCurrentUser(): Promise<AuthState> {
   }
   return { mode: 'signed-out' };
 }
+
+export interface RecentUserProfile {
+  id: string; userId: string; displayName: string; role: 'fan' | 'artist';
+  status: 'new' | 'reviewed' | 'active' | 'suspended'; joinedAt: string;
+}
+async function runUserProfileAction(body: Record<string,string>) {
+  const functionId = import.meta.env.VITE_APPWRITE_USER_PROFILE_FUNCTION_ID ?? '';
+  if (!functionId) throw new Error('User profile function is not configured.');
+  const jwt = await account().createJWT();
+  const execution = await new Functions(getAppwriteClient()).createExecution({
+    functionId, body: JSON.stringify(body), async: false, path: '/', method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-appwrite-user-jwt': jwt.jwt },
+  });
+  if (execution.status !== 'completed') throw new Error('The user profile service did not complete.');
+  const result = JSON.parse(execution.responseBody || '{}');
+  if (!result.ok) throw new Error(result.error || 'The request was not authorized.');
+  return result;
+}
+export async function listRecentUserProfiles(): Promise<RecentUserProfile[]> {
+  const result = await runUserProfileAction({ action: 'recent' });
+  return result.users ?? [];
+}
+export async function reviewUserProfile(profileId: string, status: 'reviewed'|'active'|'suspended'): Promise<void> {
+  await runUserProfileAction({ action: 'review', profileId, status });
+}
