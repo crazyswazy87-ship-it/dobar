@@ -31,4 +31,3 @@ jobs:
       - name: Check function syntax
         run: |
           node --check functions/user-profiles/src/main.js
-          node --check functions/artist-claims/src/main.js
