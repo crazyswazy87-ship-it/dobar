@@ -967,7 +967,8 @@ export function YouTubeReelsCarousel({
                 )}
 
                 {(reel.title || reel.artist || reel.caption) && (
-                  <div className="yrc-track-meta" aria-label={[reel.title, reel.artist].filter(Boolean).join(" by ") || reel.caption}>
+                  <div className="yrc-track-meta" aria-label={`Trending #${index + 1}: ${[reel.title, reel.artist].filter(Boolean).join(" by ") || reel.caption || "Track"}`}>
+                    <span className="yrc-track-rank">#{index + 1}</span>
                     {reel.title && <p className="yrc-track-title">{reel.title}</p>}
                     {reel.artist && <p className="yrc-track-artist">{reel.artist}</p>}
                     {!reel.title && !reel.artist && reel.caption && (
