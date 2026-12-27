@@ -1,11 +1,37 @@
-# Appwrite deployment notes
+# Artist Studio Appwrite setup
 
-## Artist Studio collections
+The TypeScript collection definitions in `src/services/appwrite/schema.ts` are a blueprint only. Create these collections in Appwrite using the database configured by `VITE_APPWRITE_DATABASE_ID`.
 
-Create the following collections before enabling Artist Studio. Use document-level security for artist_profiles and track_subscriptions.
+## artist_profiles
 
-- `artist_profiles`: public read; authenticated creation; owner-only document update. Attributes: ownerUserId (string 64), slug (string 80), displayName (string 120), bio (string 2000), imageUrl (string 500), tagline (string 180), spotifyUrl/instagramUrl/tiktokUrl/youtubeUrl/websiteUrl (URL 500), showStats/verified/subscriptionActive (boolean). Add unique slug and key ownerUserId indexes. On create, document permissions are public read and owner update. The UI only writes editable profile fields; verification and subscription flags remain false unless a trusted admin/server process changes them.
-- `artist_monthly_stats`: public read, admin-only writes. Attributes artistProfileId (string 64), month (string 7, YYYY-MM), streams (integer), monthlyListeners (integer), source (enum manual/apify), capturedAt (datetime). Add a unique compound artistProfileId + month index. Populate only from trusted Spotify/Apify readings or admin-reviewed figures.
-- `track_subscriptions`: admin collection read, authenticated create, document-level owner read and admin update. Attributes ownerUserId, artistProfileId, trackTitle, spotifyUrl, playlistName, amountKes, status (requested/pending_payment/active/expired/cancelled), startsAt, endsAt, renewalConsent, createdAt. Add indexes on ownerUserId, artistProfileId, and status + endsAt. Each artist submission currently creates a request only; it does not collect money or activate a subscription.
+- Collection ID: `artist_profiles`
+- Public read; authenticated create; document-level security enabled.
+- Attributes: ownerUserId (string 64), slug (string 80), displayName (string 120), bio (string 2000), imageUrl (string 500), tagline (string 180), spotifyUrl, instagramUrl, tiktokUrl, youtubeUrl, websiteUrl (URL 500), showStats (boolean), verified (boolean), subscriptionActive (boolean).
+- Indexes: unique slug; key ownerUserId.
+- New document permissions: public read and owner update.
+- Do not let artist-editable client forms write verified or subscriptionActive. Those fields belong to trusted admin/server workflows.
 
-The artist's `showStats` preference controls whether public pages query monthly statistics. The artist editor must never be allowed to update `verified` or `subscriptionActive`. The TypeScript schema file is a blueprint and does not provision Appwrite resources automatically.
+## artist_monthly_stats
+
+- Collection ID: `artist_monthly_stats`
+- Public read, admin-only create/update/delete.
+- Attributes: artistProfileId (string 64), month (string 7, YYYY-MM), streams (integer), monthlyListeners (integer), source (enum manual/apify), capturedAt (datetime).
+- Index: unique compound artistProfileId + month.
+- Only store trusted Spotify/Apify readings or admin-reviewed figures. The dashboard reads stored snapshots; it does not poll Spotify on every page load or invent stream counts.
+
+**Visibility limitation:** `showStats` currently hides statistics in the public page UI. Because this collection is public-read, it does not prevent a technically capable visitor from querying the collection directly. Enforce privacy with a server-side public-stats endpoint before treating this as a confidentiality control.
+
+## track_subscriptions
+
+- Collection ID: `track_subscriptions`
+- Admin collection read; authenticated create; document-level security enabled.
+- Attributes: ownerUserId (string 64), artistProfileId (string 64), trackTitle (string 200), spotifyUrl (URL 500), playlistName (string 120), amountKes (integer), status (enum requested/pending_payment/active/expired/cancelled), startsAt (datetime optional), endsAt (datetime optional), renewalConsent (boolean), createdAt (datetime).
+- Indexes: ownerUserId; artistProfileId; status + endsAt.
+- Requests are created with status `requested`, amount KSh 500 and the artist's renewal-consent choice. They are not paid subscriptions. Admin processing, M-Pesa STK Push, callback verification, renewal scheduling and expiry removal remain separate backend work.
+
+## Frontend routes
+
+- Artist Studio: `/studio`
+- Public artist page: `/artist/:slug`
+- Settings: `/settings`
+- Frosted-glass preferences are stored locally on the artist's device; they do not affect other users.
