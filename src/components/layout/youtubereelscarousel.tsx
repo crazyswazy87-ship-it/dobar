@@ -19,6 +19,8 @@ export interface YouTubeReel {
   video: string;
   caption?: string;
   label?: string;
+  title?: string;
+  artist?: string;
 }
 
 export interface YouTubeReelsCarouselProps {
